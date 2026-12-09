@@ -1,0 +1,183 @@
+findfont: Failed to find font weight 600, now using 700.
+findfont: Failed to find font weight 600, now using 700.
+findfont: Failed to find font weight 600, now using 700.
+==============================================================================
+UNIFIED CATEGORICAL MACHINE LEARNING
+Kan extensions in Banach spaces | cellular sheaves | categorical quantum mechanics
+==============================================================================
+
+==============================================================================
+STAGE 1  --  THE CATEGORICAL PROVER (discopy string diagrams)
+==============================================================================
+CATEGORICAL PROVER
+--------------------------------------------------------------------------
+  Rigid monoidal coherence (snake / triangle identities):
+    snake_left_symbolic          PASS
+    snake_right_symbolic         PASS
+    snake_left_numeric           PASS
+    snake_right_numeric          PASS
+  Left Kan extension adjunction  Nat(Lan_K F, G) = Nat(F, G.K):
+    case 0: |LHS|=2    |RHS|=2    Lan sizes={'b0': 2, 'b1': 1, 'b2': 1}  PASS
+    case 1: |LHS|=4    |RHS|=4    Lan sizes={'b0': 2, 'b1': 2, 'b2': 2}  PASS
+    case 2: |LHS|=27   |RHS|=27   Lan sizes={'b0': 3, 'b1': 3, 'b2': 3}  PASS
+  Diagram semantics vs statevector simulator:
+    max |diagram - simulator| = 4.663e-15 over 16 pairs  PASS
+  Measurement functor (pure state -> Born distribution):
+    max |Measure - |psi|^2| = 8.327e-17  normalised=True  PASS
+  Diagrams written: 5
+    outputs\diagrams\01_snake_equation.png
+    outputs\diagrams\02a_feature_map.png
+    outputs\diagrams\02b_kernel_overlap.png
+    outputs\diagrams\03_measurement_functor.png
+    outputs\diagrams\04_kan_colimit_coequaliser.png
+
+  All categorical pre-conditions hold. Proceeding to numerics.
+
+==============================================================================
+STAGE 2  --  TOPOLOGY: COVER, NERVE, SHEAVES, COHOMOLOGY
+==============================================================================
+  Manifold          : trefoil, 720 samples in R^3
+  Cover             : 6 arcs, overlap 0.45, 12 anchors/edge
+  Nerve             : |V|=6 |E|=6  Betti (b0,b1)=(1,1)   [Nerve Lemma: recovers homotopy type of S^1]
+  Cech cocycle      : trivial bundle monodromy +1, Moebius bundle monodromy -1
+
+  Consensus sheaf (training penalty; stalk = model values on anchors):
+    [consensus/untwisted] |V|=6 |E|=6  dim H^0=72  dim H^1=0  rank(delta)=72  dim C^0=144  dim C^1=72  chi=72 [OK]  lambda_1=2.000000
+    NOTE  H^1=0 and dim H^0 = dim C^0 - dim C^1: with unconstrained stalks the
+          linear gluing problem is unobstructed, so this sheaf cannot see the twist.
+
+  Capacity-restricted sheaf (stalk = local affine model coefficients):
+    [capacity/untwisted] |V|=6 |E|=6  dim H^0=4  dim H^1=52  rank(delta)=20  dim C^0=24  dim C^1=72  chi=-48 [OK]  lambda_1=0.000009
+    [capacity/Moebius] |V|=6 |E|=6  dim H^0=0  dim H^1=48  rank(delta)=24  dim C^0=24  dim C^1=72  chi=-48 [OK]  lambda_1=0.000003
+    restriction conditioning: untwisted 3.005e+03, Moebius 3.005e+03
+    >> dim H^0 drops 4 -> 0 under the twist:
+       the Moebius bundle admits no non-zero global section.
+
+  Wick rotation (Schroedinger t -> -i*tau, Hamiltonian H = L):
+    spectral gap lambda_1        = 2.000000
+    energy 131.9307 -> 1.671e-12   (monotone decreasing: True)
+    ||x(tau) - P_H0 x|| -> 9.140e-07   envelope exp(-tau*lambda_1) respected: True
+    resolvent (I+lambda L)^-1 vs semigroup exp(-tau L), both -> P_H0:
+      ||resolvent - P|| = 4.061e-06   ||semigroup - P|| = 0.000e+00
+
+==============================================================================
+STAGE 3  --  SHEAF-COUPLED CONTINUOUS FRANK-WOLFE (the Kan solver)
+==============================================================================
+  TV ball radius tau=2.0, sheaf weight lambda=0.5 (annealed from 0.025)
+  Atom family: relu(<w,x>+b) with w on S^2, |b| <= 3
+
+  it   0  J=1.091862  data=0.913082  discord=1.430245e+01  gap=2.4392e+01  atoms=6(6 active)  lam=0.025
+  it  10  J=0.006169  data=0.005665  discord=1.871255e-02  gap=1.1336e-02  atoms=65(53 active)  lam=0.0539
+  it  20  J=0.005412  data=0.004806  discord=1.043615e-02  gap=6.1281e-03  atoms=115(88 active)  lam=0.116
+  it  30  J=0.005524  data=0.004910  discord=4.903330e-03  gap=6.4949e-03  atoms=150(118 active)  lam=0.25
+  it  39  J=0.005699  data=0.005128  discord=2.286353e-03  gap=8.6634e-03  atoms=183(134 active)  lam=0.5
+
+  NOTE  lambda is annealed, so J_t is evaluated at lambda_t and is a
+        different functional each step; it may rise as lambda grows. The
+        gap uses the same lambda_t, so the certificate stays valid per step.
+
+  Final objective J           = 0.00569943
+  Final duality gap g_T       = 8.663e-03   (certifies J - J* <= g_T)
+  Certificate held at every t : True
+  Empirical rate  max_t t*g_t = 30.7915   (bounded => O(1/t))
+  Atoms spawned / support     = 183 / 96
+  TV ball active on           = 6/6 nodes
+  Discord x^T L x             = 2.286e-03
+  RMSE vs true section        = 0.03405  (on consensus anchors)
+
+==============================================================================
+STAGE 4  --  MEASURING A COHOMOLOGICAL OBSTRUCTION (Moebius data)
+==============================================================================
+  Same Moebius data, same solver, two different Cech cocycles on the sheaf.
+  Only the restriction-map signs differ.
+
+  correct cocycle (prod eps = -1) : discord 4.0625e-05   data loss 0.002503   RMSE 0.00588
+  wrong cocycle   (eps == +1)    : discord 2.0430e-02   data loss 0.174771   RMSE 0.30186
+
+  Obstruction ratio = 502.9x
+  The wrong cocycle cannot reach consensus at any price: transporting a section
+  around the generating cycle of the nerve demands g = -g. That floor is a
+  non-trivial class in H^1, not an optimisation failure.
+
+==============================================================================
+STAGE 5  --  QUANTUM KERNEL AND THE TWO REPRESENTER THEOREMS
+==============================================================================
+  Feature map        : 3 qubits, depth 2, IQP entanglers
+  Gram matrix        : 400x400, bandwidth scale 0.25
+  symmetry defect    = 6.661e-16
+  diagonal defect    = 4.219e-15   (K(x,x)=1 by unitarity)
+  min eigenvalue     = -1.175e-14   PSD: True   [Schur product theorem]
+  effective rank     = 64 of max 4^3 = 64   (the feature space is the space of density matrices)
+
+  Encoding bandwidth sweep (exponential concentration of fidelity kernels):
+     scale  mean off-diag  vs Haar 2^-n  eff. rank  best RMSE
+      0.12         0.4574          3.66x         52    0.01141
+      0.25         0.2193          1.75x         64    0.03075
+      0.50         0.1595          1.28x         64    0.24681
+      0.90         0.1499          1.20x         64    0.58632
+      1.50         0.1393          1.11x         64    0.57740
+  Large bandwidth drives off-diagonals toward the Haar value, the Gram toward the
+  identity, and ridge regression toward pure lookup: it interpolates and cannot
+  generalise. Small bandwidth restores a usable kernel.
+
+  Both models fitted on the same noisy samples, scored against the TRUE section:
+    RKHS (classical representer theorem)   RMSE 0.03075 with 200 dense coefficients
+    Banach F_1 (Neural Representer Thm)    RMSE 0.02872 with 96 atoms
+    => 2.1x fewer coefficients for comparable accuracy
+
+==============================================================================
+STAGE 6  --  ABLATION: DOES THE SHEAF COUPLING EARN ITS PLACE?
+==============================================================================
+  lambda=0 means independent local Kan extensions (no gluing).
+
+     lambda      discord   RMSE starved   RMSE healthy   atoms
+          0    6.206e-01        0.11456        0.02950     141
+       0.05    1.441e-02        0.03216        0.03237     142
+        0.5    8.236e-04        0.03955        0.04051     141
+          5    1.176e-04        0.05611        0.06413     140
+         50    1.187e-04        0.10083        0.11782     145
+
+  Best lambda = 0.05: starved-patch RMSE 0.11456 -> 0.03216 (3.56x better than uncoupled)
+  Consensus on overlaps transports information from well-observed patches into
+  under-determined ones -- the local-to-global content of the colimit.
+
+==============================================================================
+STAGE 7  --  DASHBOARD AND COMPLEXITY SUMMARY
+==============================================================================
+  dashboard -> outputs\dashboard.png
+  sparsity  -> outputs\sparsity_summary.png
+
+  TOPOLOGICAL COMPLEXITY
+    base manifold        trefoil knot, embedding S^1 -> R^3
+    cover                6 arcs, overlap 0.45, 12 anchors/edge
+    nerve                C_6: |V|=6, |E|=6, Betti (b0,b1)=(1,1)
+    consensus sheaf      dim C^0=144, dim C^1=72, H^0=72, H^1=0, chi=72
+                         Euler identity h0-h1=chi verified: True
+    capacity sheaf       H^0: untwisted 4 -> Moebius 0  (H^1: 52 -> 48)
+    monodromy            trivial +1, Moebius -1   [class in H^1(S^1;Z/2)]
+    spectral gap         lambda_1 = 2.000000
+    obstruction ratio    502.9x  (wrong vs correct cocycle)
+  
+  ALGORITHMIC COMPLEXITY
+    Banach space         F_1 = TV ball radius 2.0 over Theta = S^2 x [-3, 3]  (infinite dimensional)
+    solver               fully corrective Frank-Wolfe, 40 iterations x 6 nodes
+    LMO                  particle ascent: 64 particles x 35 steps
+                         ~ O(T k S P (n/k + M/k) d) = 2.322e+08 mul-adds
+    corrective QP        FISTA on 183 coefficients, exact l1 projection ~ 1.693e+09
+                         Hessian assembly ~ O(m^2 (n+M)) per iteration
+    sheaf Laplacian      dense 144x144; eigendecomposition ~ 2.986e+06
+    quantum kernel       400^2 fidelities, 2^3 amplitudes ~ 1.024e+07
+    atoms grown          183 total (96 effective support)
+    representer bound    m <= n per node: 30 <= 120  [satisfied with room to spare]
+    certified gap        J - J* <= 8.663e-03
+    empirical rate       max_t t*g_t = 30.7915
+
+  TIMINGS (seconds)
+    symbolic        12.38
+    topology         0.08
+    learning        59.05
+    obstruction     31.34
+    quantum          3.01
+    ablation       137.40
+    reporting       10.38
+    TOTAL          253.65

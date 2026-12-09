@@ -1,0 +1,15 @@
+# Direct dependencies of the categorical ML framework.
+# Pinned to the versions this project was developed and tested against
+# (Python 3.14 on Windows; torch 2.13 is the first release with 3.14 wheels).
+#
+# networkx and pillow arrive transitively via discopy and matplotlib and are
+# not imported by this project directly, so they are deliberately not pinned
+# here.
+
+torch==2.13.0
+numpy==2.5.2
+matplotlib==3.11.1
+discopy==1.2.2
+
+# Test suite only.
+pytest==9.1.1
